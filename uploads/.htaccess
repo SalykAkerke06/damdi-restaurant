@@ -1,0 +1,5 @@
+# Жүктелген қалтада скрипттерді орындауға тыйым салу (қауіпсіздік)
+<FilesMatch "\.(php|phtml|php3|php4|php5|phps|phar)$">
+    Require all denied
+</FilesMatch>
+Options -Indexes

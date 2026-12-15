@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b4d1f"/><stop offset="1" stop-color="#0a1f22"/></linearGradient>
+<pattern id="p" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M40 8c14 0 20 12 11 20s-9 14 0 22M40 72c-14 0-20-12-11-20s9-14 0-22M8 40c0-14 12-20 20-11s14 9 22 0M72 40c0 14-12 20-20 11s-14-9-22 0" fill="none" stroke="#f2b134" stroke-opacity=".18" stroke-width="3" stroke-linecap="round"/></pattern></defs>
+<rect width="800" height="500" fill="url(#g)"/><rect width="800" height="500" fill="url(#p)"/>
+<circle cx="400" cy="250" r="128" fill="#f2b134" fill-opacity=".92"/>
+<circle cx="400" cy="250" r="108" fill="none" stroke="#3b4d1f" stroke-width="4" stroke-dasharray="3 10" stroke-linecap="round"/>
+<text x="400" y="292" font-size="118" text-anchor="middle" font-family="Segoe UI Emoji, Apple Color Emoji, Noto Color Emoji, sans-serif">🥟</text>
+<rect y="476" width="800" height="24" fill="#f2b134" fill-opacity=".85"/></svg>

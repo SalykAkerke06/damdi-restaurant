@@ -1,7 +1,28 @@
 <?php
-require_once __DIR__ . '/config/database.php';
+ini_set('display_errors', 1);
+error_reporting(E_ALL);
 
-$pdo = db();
+$host = getenv('MYSQLHOST');
+$port = getenv('MYSQLPORT') ?: '3306';
+$db   = getenv('MYSQLDATABASE');
+$user = getenv('MYSQLUSER');
+$pass = getenv('MYSQLPASSWORD');
+
+if (!$host || !$db || !$user) {
+    exit('<h3 style="font-family:sans-serif;color:red;">Қате: Railway айнымалылары бос тұр!</h3>'
+       . '<p>MYSQLHOST: ' . var_export($host, true) . '</p>'
+       . '<p>MYSQLDATABASE: ' . var_export($db, true) . '</p>'
+       . '<p>MYSQLUSER: ' . var_export($user, true) . '</p>'
+       . '<p>Railway-де <b>damdi-restaurant → Variables</b> бөліміне кіріп, осы айнымалыларды <b>MySQL</b>-ден қайта қосыңыз.</p>');
+}
+
+try {
+    $pdo = new PDO("mysql:host=$host;port=$port;dbname=$db;charset=utf8mb4", $user, $pass, [
+        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION
+    ]);
+} catch (PDOException $e) {
+    exit('<h3 style="font-family:sans-serif;color:red;">MySQL қосылу қатесі:</h3><pre>' . htmlspecialchars($e->getMessage()) . '</pre>');
+}
 
 $sql = <<<'SQL'
 CREATE TABLE IF NOT EXISTS `cities` (
